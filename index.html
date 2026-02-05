@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carolina Furniture Concepts - Delivery Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            height: fit-content;
+        }
+
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .tracker-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tracker-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .filters {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-overdue {
+            background: #fee;
+            color: #c33;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .priority-high {
+            color: #c33;
+            font-weight: 600;
+        }
+
+        .priority-medium {
+            color: #f57c00;
+            font-weight: 600;
+        }
+
+        .priority-low {
+            color: #43a047;
+            font-weight: 600;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .resolve-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .email-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .email-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛋️ Carolina Furniture Concepts</h1>
+            <p>Undelivered Furniture Tracking System</p>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>Add Delivery Issue</h2>
+                <form id="deliveryForm">
+                    <div class="form-group">
+                        <label for="orderId">Order ID *</label>
+                        <input type="text" id="orderId" required placeholder="e.g., ORD-2024-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input type="text" id="customerName" required placeholder="Enter customer name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="furnitureItem">Furniture Item *</label>
+                        <input type="text" id="furnitureItem" required placeholder="e.g., Leather Sofa Set">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Reason for Non-Delivery *</label>
+                        <select id="reason" required>
+                            <option value="">Select reason...</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                            <option value="Shipping Delay">Shipping Delay</option>
+                            <option value="Damaged in Transit">Damaged in Transit</option>
+                            <option value="Address Issue">Address Issue</option>
+                            <option value="Customer Unavailable">Customer Unavailable</option>
+                            <option value="Manufacturing Delay">Manufacturing Delay</option>
+                            <option value="Quality Issue">Quality Issue</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueOwner">Issue Owner *</label>
+                        <select id="issueOwner" required>
+                            <option value="">Select owner...</option>
+                            <option value="John Smith">John Smith</option>
+                            <option value="Sarah Johnson">Sarah Johnson</option>
+                            <option value="Michael Chen">Michael Chen</option>
+                            <option value="Emily Davis">Emily Davis</option>
+                            <option value="David Martinez">David Martinez</option>
+                            <option value="Lisa Anderson">Lisa Anderson</option>
+                            <option value="Robert Taylor">Robert Taylor</option>
+                            <option value="Jennifer Wilson">Jennifer Wilson</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerEmail">Owner Email *</label>
+                        <input type="email" id="ownerEmail" required placeholder="owner@carolinafurniture.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responseDate">Expected Response Date *</label>
+                        <input type="date" id="responseDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priority Level *</label>
+                        <select id="priority" required>
+                            <option value="">Select priority...</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" placeholder="Enter any additional details..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">📝 Add Issue & Send Email</button>
+                </form>
+            </div>
+
+            <!-- Tracker Section -->
+            <div class="tracker-section">
+                <h2>Active Delivery Issues</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3 id="totalIssues">0</h3>
+                        <p>Total Issues</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="overdueIssues">0</h3>
+                        <p>Overdue</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pendingIssues">0</h3>
+                        <p>Pending</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="resolvedIssues">0</h3>
+                        <p>Resolved</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input type="text" id="searchBox" class="search-box" placeholder="🔍 Search by order ID, customer, or item...">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="overdue">Overdue</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="resolved">Resolved</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="issuesTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Item</th>
+                                <th>Reason</th>
+                                <th>Owner</th>
+                                <th>Response Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="issuesTableBody">
+                            <tr>
+                                <td colspan="9" class="empty-state">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                    </svg>
+                                    <h3>No delivery issues yet</h3>
+                                    <p>Add your first issue using the form on the left</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="email-notification" id="emailNotification">
+        ✉️ Email sent successfully!
+    </div>
+
+    <script>
+        // Data storage
+        let issues = JSON.parse(localStorage.getItem('furnitureIssues')) || [];
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+            updateStats();
+            setMinDate();
+        });
+
+        // Set minimum date to today
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('responseDate').setAttribute('min', today);
+        }
+
+        // Form submission
+        document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const issue = {
+                id: 'ISS-' + Date.now(),
+                orderId: document.getElementById('orderId').value,
+                customerName: document.getElementById('customerName').value,
+                furnitureItem: document.getElementById('furnitureItem').value,
+                reason: document.getElementById('reason').value,
+                issueOwner: document.getElementById('issueOwner').value,
+                ownerEmail: document.getElementById('ownerEmail').value,
+                responseDate: document.getElementById('responseDate').value,
+                priority: document.getElementById('priority').value,
+                notes: document.getElementById('notes').value,
+                createdDate: new Date().toISOString().split('T')[0],
+                status: 'pending',
+                resolved: false
+            };
+
+            issues.push(issue);
+            saveIssues();
+            sendEmail(issue);
+            showEmailNotification();
+            
+            this.reset();
+            renderTable();
+            updateStats();
+        });
+
+        // Simulated email sending
+        function sendEmail(issue) {
+            console.log('Email sent to:', issue.ownerEmail);
+            console.log('Subject: New Delivery Issue Assigned - Order', issue.orderId);
+            console.log('Body:');
+            console.log(`
+Dear ${issue.issueOwner},
+
+A new delivery issue has been assigned to you:
+
+Order ID: ${issue.orderId}
+Customer: ${issue.customerName}
+Furniture Item: ${issue.furnitureItem}
+Reason: ${issue.reason}
+Priority: ${issue.priority}
+Expected Response Date: ${issue.responseDate}
+
+Additional Notes: ${issue.notes || 'None'}
+
+Please address this issue by the expected response date.
+
+Best regards,
+Carolina Furniture Concepts Tracking System
+            `);
+        }
+
+        // Show email notification
+        function showEmailNotification() {
+            const notification = document.getElementById('emailNotification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('issuesTableBody');
+            const filteredIssues = getFilteredIssues();
+            
+            if (filteredIssues.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                            </svg>
+                            <h3>No issues found</h3>
+                            <p>Try adjusting your filters or search term</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filteredIssues.map(issue => {
+                const status = getStatus(issue);
+                const statusClass = status === 'Overdue' ? 'status-overdue' : 
+                                  status === 'Resolved' ? 'status-resolved' : 'status-pending';
+                const priorityClass = `priority-${issue.priority.toLowerCase()}`;
+                
+                return `
+                    <tr>
+                        <td><strong>${issue.orderId}</strong></td>
+                        <td>${issue.customerName}</td>
+                        <td>${issue.furnitureItem}</td>
+                        <td>${issue.reason}</td>
+                        <td>${issue.issueOwner}<br><small>${issue.ownerEmail}</small></td>
+                        <td>${formatDate(issue.responseDate)}</td>
+                        <td class="${priorityClass}">${issue.priority}</td>
+                        <td><span class="status-badge ${statusClass}">${status}</span></td>
+                        <td>
+                            <div class="action-btns">
+                                ${!issue.resolved ? `<button class="action-btn resolve-btn" onclick="resolveIssue('${issue.id}')">✓ Resolve</button>` : ''}
+                                <button class="action-btn delete-btn" onclick="deleteIssue('${issue.id}')">🗑️ Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Get filtered issues
+        function getFilteredIssues() {
+            return issues.filter(issue => {
+                const matchesFilter = currentFilter === 'all' || 
+                                    (currentFilter === 'overdue' && getStatus(issue) === 'Overdue') ||
+                                    (currentFilter === 'pending' && getStatus(issue) === 'Pending') ||
+                                    (currentFilter === 'resolved' && issue.resolved);
+                
+                const matchesSearch = searchTerm === '' ||
+                                    issue.orderId.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                    issue.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                    issue.furnitureItem.toLowerCase().includes(searchTerm.toLowerCase());
+                
+                return matchesFilter && matchesSearch;
+            });
+        }
+
+        // Get status
+        function getStatus(issue) {
+            if (issue.resolved) return 'Resolved';
+            const today = new Date();
+            const responseDate = new Date(issue.responseDate);
+            return responseDate < today ? 'Overdue' : 'Pending';
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Resolve issue
+        function resolveIssue(id) {
+            const issue = issues.find(i => i.id === id);
+            if (issue) {
+                issue.resolved = true;
+                issue.resolvedDate = new Date().toISOString().split('T')[0];
+                saveIssues();
+                renderTable();
+                updateStats();
+            }
+        }
+
+        // Delete issue
+        function deleteIssue(id) {
+            if (confirm('Are you sure you want to delete this issue?')) {
+                issues = issues.filter(i => i.id !== id);
+                saveIssues();
+                renderTable();
+                updateStats();
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalIssues').textContent = issues.length;
+            document.getElementById('overdueIssues').textContent = issues.filter(i => !i.resolved && getStatus(i) === 'Overdue').length;
+            document.getElementById('pendingIssues').textContent = issues.filter(i => !i.resolved && getStatus(i) === 'Pending').length;
+            document.getElementById('resolvedIssues').textContent = issues.filter(i => i.resolved).length;
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderTable();
+            });
+        });
+
+        // Search box
+        document.getElementById('searchBox').addEventListener('input', function() {
+            searchTerm = this.value;
+            renderTable();
+        });
+
+        // Save to localStorage
+        function saveIssues() {
+            localStorage.setItem('furnitureIssues', JSON.stringify(issues));
+        }
+    </script>
+</body>
+</html>
